@@ -1,10 +1,11 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  // The site is served at <origin>/<Library>/<version>/<page>
   const path = window.location.pathname.split("/").filter(Boolean);
-  if (path.length < 2 || path[0] !== "HTS221") {
+  if (path.length < 2) {
     return;
   }
 
-  const siteRoot = `${window.location.origin}/HTS221/`;
+  const siteRoot = `${window.location.origin}/${path[0]}/`;
   let versions;
   try {
     const response = await fetch(`${siteRoot}versions.json`);
